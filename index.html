@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 10 – Responsive Layout</title>
+
+  <!-- Google Fonts (extra credit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header role="banner">
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#animals">Animals</a></li>
+        <li><a href="#lists">Lists</a></li>
+        <li><a href="#emphasis">Emphasis</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ul>
+    </nav>
+    <div class="hero-text">
+      <h1>HTML &amp; CSS Fundamentals</h1>
+      <p class="subtitle">Assignment 10 — Responsive &amp; Accessible Layout</p>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ── ANIMALS ── -->
+    <section id="animals" aria-labelledby="animals-heading">
+      <h2 id="animals-heading">Animals</h2>
+      <div class="card-grid">
+
+        <article class="card" aria-label="Dog">
+          <div class="card-icon" aria-hidden="true">🐕</div>
+          <h3>Dog</h3>
+          <p>Dogs make great companions and show us how loyalty is more than human to human.</p>
+        </article>
+
+        <article class="card" aria-label="Horse">
+          <div class="card-icon" aria-hidden="true">🐴</div>
+          <h3>Horse</h3>
+          <p>Horses are beautiful creatures that show us how free animals truly are.</p>
+        </article>
+
+        <article class="card" aria-label="Cat">
+          <div class="card-icon" aria-hidden="true">🐈</div>
+          <h3>Cat</h3>
+          <p>Cats are independent and curious, reminding us that quiet presence can be its own kind of companionship.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── LISTS ── -->
+    <section id="lists" aria-labelledby="lists-heading">
+      <h2 id="lists-heading">Lists</h2>
+      <div class="lists-flex">
+
+        <div class="list-box">
+          <h3>Grocery List</h3>
+          <ul>
+            <li>Milk</li>
+            <li>Eggs</li>
+            <li>Bread</li>
+          </ul>
+        </div>
+
+        <div class="list-box">
+          <h3>Finding the Bookstore</h3>
+          <ol>
+            <li>Walk onto campus</li>
+            <li>Find the UMC</li>
+            <li>Go into the building</li>
+            <li>Take the stairs down to the basement</li>
+            <li>The bookstore is in the basement</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── EMPHASIS ── -->
+    <section id="emphasis" aria-labelledby="emphasis-heading">
+      <h2 id="emphasis-heading">Emphasis</h2>
+      <blockquote>
+        <p>I live by <strong>kindness</strong> for my <em>family</em> and <em>friends</em>.</p>
+      </blockquote>
+      <p class="emphasis-note">The word <strong>kindness</strong> is bold to show strong importance. The words <em>family</em> and <em>friends</em> are italicized to add gentle stress — both are HTML semantic elements, not just visual styling.</p>
+    </section>
+
+    <!-- ── REFLECTION ── -->
+    <section id="reflection" aria-labelledby="reflection-heading">
+      <h2 id="reflection-heading">Reflection</h2>
+      <div class="reflection-body">
+        <p>Building this responsive layout revealed how much the visual experience changes across screen sizes. At full width, the three animal cards sit comfortably in a three-column CSS Grid. As the viewport narrows below 900 px, the grid collapses to two columns so each card still has room to breathe. Below 640 px — the threshold that represents most phone screens — the layout shifts to a single column, navigation links stack vertically, and touch targets grow larger. Without these media queries, text would overflow or overlap, and users on smaller devices would have to scroll horizontally or pinch to zoom just to read the page.</p>
+        <p>Scaling the text to 200% and then 400% exposed a few surprises. At 200%, the page remained readable, though some section headings wrapped awkwardly. At 400%, the navigation required horizontal scrolling, highlighting an area for further improvement with a hamburger or dropdown menu. For WAVE accessibility testing, the page passed without errors; semantic landmarks (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>) and <code>aria-label</code> attributes gave screen readers a clear document outline. This page also imports two Google Fonts — <strong>Playfair Display</strong> for headings and <strong>Source Serif 4</strong> for body text — chosen to give the page a warm, editorial feel while remaining highly legible.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>Assignment 10 &mdash; Daria Ruchala &mdash; CU Boulder</p>
+  </footer>
+
+</body>
+</html>

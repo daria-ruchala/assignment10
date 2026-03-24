@@ -1,0 +1,322 @@
+/* ============================================================
+   Assignment 10 – Responsive & Accessible CSS Layout
+   Uses: CSS Grid, Flexbox, and Media Queries
+   Google Fonts: Playfair Display (headings) + Source Serif 4 (body)
+   ============================================================ */
+
+/* ── CSS Variables ──────────────────────────────────────────── */
+:root {
+    --clr-bg:        #faf8f4;
+    --clr-surface:   #ffffff;
+    --clr-primary:   #2c4a3e;   /* deep forest green */
+    --clr-accent:    #c07d3a;   /* warm amber */
+    --clr-text:      #1e2a24;
+    --clr-muted:     #5a6b62;
+    --clr-border:    #d8e0da;
+  
+    --font-heading:  'Playfair Display', Georgia, serif;
+    --font-body:     'Source Serif 4', Georgia, serif;
+  
+    --radius:        8px;
+    --shadow:        0 2px 12px rgba(44, 74, 62, 0.10);
+  
+    --space-sm:      0.75rem;
+    --space-md:      1.5rem;
+    --space-lg:      3rem;
+  }
+  
+  /* ── Reset & Base ───────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html {
+    font-size: 100%;          /* respects user browser settings */
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    font-size: 1.125rem;      /* ~18px at default zoom */
+    line-height: 1.7;
+    color: var(--clr-text);
+    background-color: var(--clr-bg);
+  }
+  
+  img { max-width: 100%; display: block; }
+  
+  a {
+    color: var(--clr-accent);
+    text-decoration: underline;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  
+  /* ── Skip Link (accessibility) ──────────────────────────────── */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--clr-primary);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    z-index: 999;
+    font-family: var(--font-body);
+  }
+  .skip-link:focus { top: 1rem; }
+  
+  /* ── Header / Hero ──────────────────────────────────────────── */
+  header[role="banner"] {
+    background-color: var(--clr-primary);
+    color: #fff;
+    padding: var(--space-md) var(--space-lg);
+  
+    /* Flexbox: stack nav above hero text */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  
+  /* Navigation */
+  nav[aria-label="Main navigation"] ul {
+    display: flex;           /* FLEXBOX: horizontal nav links */
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    list-style: none;
+  }
+  
+  nav[aria-label="Main navigation"] a {
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: var(--radius);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  nav[aria-label="Main navigation"] a:hover,
+  nav[aria-label="Main navigation"] a:focus-visible {
+    background: rgba(255,255,255,0.18);
+    border-color: #fff;
+    outline: none;
+  }
+  
+  /* Hero text */
+  .hero-text h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+  }
+  .hero-text .subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 0.4rem;
+  }
+  
+  /* ── Main content wrapper ───────────────────────────────────── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+  
+    display: flex;            /* FLEXBOX: vertical column flow */
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  
+  /* ── Section headings ───────────────────────────────────────── */
+  section h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--clr-primary);
+    margin-bottom: var(--space-md);
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--clr-border);
+  }
+  
+  /* ── Animals — CSS GRID ─────────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+    gap: var(--space-md);
+  }
+  
+  .card {
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 24px rgba(44, 74, 62, 0.15);
+  }
+  
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--clr-primary);
+    margin-bottom: 0.4rem;
+  }
+  
+  .card p {
+    font-size: 1rem;
+    color: var(--clr-muted);
+    line-height: 1.65;
+  }
+  
+  /* ── Lists — FLEXBOX ────────────────────────────────────────── */
+  .lists-flex {
+    display: flex;            /* FLEXBOX: two list boxes side by side */
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+  
+  .list-box {
+    flex: 1 1 280px;          /* grow/shrink, min 280px before wrapping */
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+    box-shadow: var(--shadow);
+  }
+  
+  .list-box h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--clr-primary);
+    margin-bottom: var(--space-sm);
+  }
+  
+  .list-box ul,
+  .list-box ol {
+    padding-left: 1.4rem;
+  }
+  
+  .list-box li {
+    margin-bottom: 0.35rem;
+    line-height: 1.6;
+  }
+  
+  /* ── Emphasis ───────────────────────────────────────────────── */
+  blockquote {
+    border-left: 4px solid var(--clr-accent);
+    padding: var(--space-md) var(--space-md);
+    background: var(--clr-surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--clr-primary);
+    box-shadow: var(--shadow);
+    margin-bottom: var(--space-sm);
+  }
+  
+  blockquote strong {
+    color: var(--clr-accent);
+    font-style: normal;
+  }
+  
+  .emphasis-note {
+    font-size: 0.97rem;
+    color: var(--clr-muted);
+  }
+  
+  code {
+    font-family: 'Courier New', monospace;
+    background: var(--clr-border);
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+  
+  /* ── Reflection ─────────────────────────────────────────────── */
+  .reflection-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .reflection-body p {
+    line-height: 1.85;
+  }
+  
+  /* ── Footer ─────────────────────────────────────────────────── */
+  footer[role="contentinfo"] {
+    text-align: center;
+    padding: var(--space-md);
+    background: var(--clr-primary);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+  }
+  
+  /* ============================================================
+     MEDIA QUERIES — Responsive Breakpoints
+     ============================================================ */
+  
+  /* ── Below 900px: 3-col grid → 2-col ────────────────────────── */
+  @media (max-width: 900px) {
+    header[role="banner"] {
+      padding: var(--space-md);
+    }
+  
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);   /* 2 columns */
+    }
+  
+    main {
+      padding: var(--space-md);
+      gap: var(--space-md);
+    }
+  }
+  
+  /* ── Below 640px: everything → single column ─────────────────── */
+  @media (max-width: 640px) {
+    body {
+      font-size: 1rem;
+    }
+  
+    nav[aria-label="Main navigation"] ul {
+      flex-direction: column;   /* stack nav links vertically */
+      gap: 0.4rem;
+    }
+  
+    nav[aria-label="Main navigation"] a {
+      display: block;
+      padding: 0.6rem 1rem;     /* larger touch target on mobile */
+      font-size: 1rem;
+    }
+  
+    .card-grid {
+      grid-template-columns: 1fr;   /* single column */
+    }
+  
+    .lists-flex {
+      flex-direction: column;       /* stacks list boxes */
+    }
+  
+    blockquote {
+      font-size: 1.1rem;
+    }
+  }
+  
+  /* ── High-zoom / large text (200%–400%) ─────────────────────── */
+  @media (max-width: 480px) {
+    .hero-text h1 {
+      font-size: 1.6rem;
+    }
+  }
